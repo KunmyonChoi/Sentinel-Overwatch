@@ -41,7 +41,9 @@ install -m 0755 -o root -g root "$SRC/deploy/fix-permissions.sh"               /
 chmod a-x "$DEST/deploy/fix-permissions.sh" 2>/dev/null || true
 
 if ! cmp -s "$SRC/deploy/sudoers-secdash" /etc/sudoers.d/secdash; then
-    install -m 0440 -o root -g root "$SRC/deploy/sudoers-secdash" /etc/sudoers.d/secdash && visudo -cf /etc/sudoers.d/secdash
+    # 설치 전에 검사한다. 문법이 틀린 파일이 /etc/sudoers.d 에 들어가면 sudo 전체가 멈춘다.
+    visudo -cf "$SRC/deploy/sudoers-secdash" || { echo "sudoers-secdash 문법 오류 — 설치하지 않음" >&2; exit 1; }
+    install -m 0440 -o root -g root "$SRC/deploy/sudoers-secdash" /etc/sudoers.d/secdash
 fi
 "$SRC/deploy/apply-host-config.sh" "$SRC"
 chown -R secdash:secdash "$DEST/backend" "$DEST/frontend" "$DEST/docs" 2>/dev/null || true
