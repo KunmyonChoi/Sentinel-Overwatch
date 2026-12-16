@@ -4,14 +4,15 @@
 #       예컨대 `docker *` 를 허용하면 `docker run -v /:/host` 로 root 를 내주는 것과 같다.
 
 # 차단 조회·제어. 실제 차단은 fail2ban 이 수행한다.
+# 인자는 정규식(sudo 1.9.10+)으로 고정한다. sudoers 의 `*` 는 공백까지 삼키므로
+# `set * banip *` 는 `set sshd action <act> actionban '<임의 명령>' banip 1.2.3.4` 와도 맞고,
+# fail2ban 은 뒤의 `banip ...` 를 무시한 채 actionban 을 바꿔 다음 차단 때 root 로 실행한다.
+# jail 이름과 IP 자리에는 공백이 들어갈 수 없게 문자 집합을 제한한다. (정규식 안에서는 `#` 말고 이스케이프가 필요 없다)
 Cmnd_Alias SECDASH_F2B = /usr/bin/fail2ban-client status, \
                          /usr/bin/fail2ban-client banned, \
-                         /usr/bin/fail2ban-client status *, \
-                         /usr/bin/fail2ban-client get * banip, \
-                         /usr/bin/fail2ban-client get * banip *, \
-                         /usr/bin/fail2ban-client get * ignoreip, \
-                         /usr/bin/fail2ban-client set * banip *, \
-                         /usr/bin/fail2ban-client set * unbanip *
+                         /usr/bin/fail2ban-client ^status [A-Za-z0-9_.-]+$, \
+                         /usr/bin/fail2ban-client ^get [A-Za-z0-9_.-]+ (banip|ignoreip)$, \
+                         /usr/bin/fail2ban-client ^set [A-Za-z0-9_.-]+ (un)?banip [0-9A-Fa-f.:/]+$
 
 # 방화벽 규칙 조회 (ExposureMonitor 가 포트별 실제 도달성을 판정하는 데 쓴다).
 # ufw 는 root 가 아니면 실행 자체를 거부하고, iptables -S 는 규칙 조회만 한다. 둘 다 변경 권한은 없다.

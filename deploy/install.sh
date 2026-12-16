@@ -47,8 +47,9 @@ mkdir -p /etc/secdash
 chown root:secdash /etc/secdash/secdash.env && chmod 640 /etc/secdash/secdash.env
 
 echo ">> 5/6 sudoers + systemd"
+# 설치 전에 검사한다. 문법이 틀린 파일이 /etc/sudoers.d 에 들어가면 sudo 전체가 멈춘다.
+visudo -cf "$SRC/deploy/sudoers-secdash" || { echo "sudoers-secdash 문법 오류 — 설치하지 않음" >&2; exit 1; }
 install -m 0440 -o root -g root "$SRC/deploy/sudoers-secdash" /etc/sudoers.d/secdash
-visudo -cf /etc/sudoers.d/secdash
 install -m 0644 "$SRC/deploy/secdash.service" /etc/systemd/system/secdash.service
 systemctl daemon-reload
 systemctl enable --now secdash
