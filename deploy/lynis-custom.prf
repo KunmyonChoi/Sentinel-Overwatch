@@ -37,3 +37,21 @@ skip-test=TOOL-5002
 skip-test=NAME-4028
 # DEB-0810 apt-listbugs (interactive noise)
 skip-test=DEB-0810
+
+# SSH-7408 AllowTcpForwarding -> required for ssh -L tunnels (the SFTP-only account is already denied)
+skip-test=SSH-7408:AllowTcpForwarding
+# SSH-7408 AllowAgentForwarding -> accepted for development use
+skip-test=SSH-7408:AllowAgentForwarding
+# SSH-7408 MaxSessions -> 2 can break multiplexed SSH / IDE sessions
+skip-test=SSH-7408:MaxSessions
+# SSH-7408 Port -> changing the port only reduces noise; fail2ban is active
+skip-test=SSH-7408:Port
+# BOOT-5264 systemd-analyze -> suggestion is always emitted; review services individually
+skip-test=BOOT-5264
+# LOGG-2190 deleted files in use -> desktop memfd noise; needrestart covers stale libraries
+skip-test=LOGG-2190
+
+# AUTH-9284 locked accounts -> reviewed 2026-12-21: service accounts and intentionally disabled accounts only
+skip-test=AUTH-9284
+# LOGG-2154 remote logging -> no always-on log host available; revisit if one is added
+skip-test=LOGG-2154

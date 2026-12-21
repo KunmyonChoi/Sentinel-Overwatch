@@ -69,8 +69,10 @@ if command -v lsof >/dev/null; then
 fi
 
 say "4. PKGS-7410 옛 커널 제거 (실행 중 커널, 최신 설치본, 직전 버전 1개는 유지)"
+# 설치된 커널만 센다. 제거 후 설정만 남은(rc) 커널까지 세면 그것을 폴백으로 남기고 실제 폴백을 지울 수 있다.
+installed_kernels() { dpkg-query -W -f='${db:Status-Status} ${binary:Package}\n' 'linux-image-[0-9]*' 2>/dev/null | awk '$1=="installed"{print $2}'; }
 cur=$(uname -r); cur=${cur%-generic}
-all=$(dpkg-query -W -f='${binary:Package}\n' 'linux-image-[0-9]*' 2>/dev/null | grep -E '^linux-image-[0-9]' | sed -E 's/^linux-image-//; s/-generic$//' | sort -uV)
+all=$(installed_kernels | sed -E 's/^linux-image-//; s/-generic$//' | sort -uV)
 latest=$(echo "$all" | tail -1)
 prev=$(echo "$all" | grep -x -B1 "$cur" | head -1); [ "$prev" = "$cur" ] && prev=""
 remove_versions=$(echo "$all" | grep -v -x -e "$cur" -e "$latest" -e "${prev:-__none__}")
@@ -81,7 +83,7 @@ if [ -z "$remove_versions" ]; then echo "   제거할 옛 커널 없음"; else
     run "DEBIAN_FRONTEND=noninteractive apt-get purge -y -qq $pkgs && update-grub"
 fi
 # dkms 가 빌드한 모듈 때문에 남은 /lib/modules/<제거된 커널> 디렉터리 정리
-installed_vers=$(dpkg-query -W -f='${binary:Package}\n' 'linux-image-[0-9]*' 2>/dev/null | sed -E 's/^linux-image-//' | sort -u)
+installed_vers=$(installed_kernels | sed -E 's/^linux-image-//' | sort -u)
 for d in /lib/modules/*/; do
     v=$(basename "$d")
     echo "$installed_vers" | grep -qx "$v" && continue
