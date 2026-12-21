@@ -12,6 +12,8 @@ def test_usb_storage_status_states(tmp_path):
     (sysmod / "usb_storage").mkdir()
     s = usb_storage_status(str(mp), str(sysmod))
     assert s["state"] == "temporarily_unblocked" and "modprobe --ignore-install" in s["commands"]["temp_unblock"]
+    # uas 가 usb_storage 를 쓰고 있으면 usb-storage 만 내리는 명령은 "in use by: uas" 로 실패한다
+    assert s["commands"]["reblock"] == "sudo modprobe -r uas usb-storage"
     assert blocked_modules(str(mp)) == ["dccp", "usb-storage"]
 
 

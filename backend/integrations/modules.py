@@ -7,7 +7,9 @@ MODPROBE_DIR = "/etc/modprobe.d"
 SYS_MODULE_DIR = "/sys/module"
 
 TEMP_UNBLOCK_CMD = "sudo modprobe --ignore-install usb-storage"
-REBLOCK_CMD = "sudo rmmod usb-storage"
+# UAS 를 쓰는 USB(외장 SSD·HDD 등)를 꽂으면 uas 모듈이 usb_storage 를 물고 있어 먼저 내려야 한다.
+# rmmod 와 달리 modprobe -r 은 uas 가 안 올라와 있어도 실패하지 않는다.
+REBLOCK_CMD = "sudo modprobe -r uas usb-storage"
 PERMANENT_UNBLOCK_CMD = "sudo sed -i '/usb-storage/d' /etc/modprobe.d/90-secdash-hardening.conf"
 PERMANENT_BLOCK_CMD = "sudo deploy/harden.sh --apply --disable-usb-storage"
 
