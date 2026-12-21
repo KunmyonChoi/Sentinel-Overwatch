@@ -91,7 +91,7 @@ sudo fail2ban-client set recidive unbanip <내 IP>
 | BOOT-5264 | 수용 | 강화 여부와 무관하게 항상 나오는 제안. 서비스별로 `systemd-analyze security` 로 검토 |
 | LOGG-2190 | 수용 | 데스크톱 memfd 등 정상 항목이 대부분. 옛 라이브러리는 `harden.sh` 의 needrestart 단계가 점검 |
 | AUTH-9284 | 수용 | 2026-12-21 검토: 서비스 전용 계정과 의도적으로 비활성화한 계정뿐 |
-| LOGG-2154 | 수용 | 로그를 받을 상시 가동 장비 없음. 생기면 원격 전송 재검토 |
+| LOGG-2154 | 수용 | 원격 전송은 하지 않기로 결정. 로그는 이 서버에만 보관 |
 | TOOL-5002, NAME-4028, DEB-0810 | 해당 없음 | 단독 호스트, 대화형 잡음 |
 
 ## 강화 스크립트 (Lynis 후속)

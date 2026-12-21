@@ -53,5 +53,5 @@ skip-test=LOGG-2190
 
 # AUTH-9284 locked accounts -> reviewed 2026-12-21: service accounts and intentionally disabled accounts only
 skip-test=AUTH-9284
-# LOGG-2154 remote logging -> no always-on log host available; revisit if one is added
+# LOGG-2154 remote logging -> decided not to forward logs off this host (logs stay local)
 skip-test=LOGG-2154
