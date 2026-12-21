@@ -88,6 +88,10 @@ sudo fail2ban-client set recidive unbanip <내 IP>
 | PRNT-2307 | 해당 없음 | CUPS 마스크됨 (인쇄 불필요) |
 | SSH-7408 잔여 (AllowTcpForwarding, AllowAgentForwarding, MaxSessions, Port) | 수용 | ssh -L 터널과 개발 편의. LogLevel/MaxAuthTries/ClientAlive/TCPKeepAlive/X11 은 적용 |
 | TIME-3185 | 이미 해결 | Lynis 3.0.9 가 보는 파일은 최신 systemd 에서 갱신되지 않음. 대시보드가 timedatectl 로 동기화 여부를 직접 감시 |
+| BOOT-5264 | 수용 | 강화 여부와 무관하게 항상 나오는 제안. 서비스별로 `systemd-analyze security` 로 검토 |
+| LOGG-2190 | 수용 | 데스크톱 memfd 등 정상 항목이 대부분. 옛 라이브러리는 `harden.sh` 의 needrestart 단계가 점검 |
+| AUTH-9284 | 수용 | 2026-12-21 검토: 서비스 전용 계정과 의도적으로 비활성화한 계정뿐 |
+| LOGG-2154 | 수용 | 로그를 받을 상시 가동 장비 없음. 생기면 원격 전송 재검토 |
 | TOOL-5002, NAME-4028, DEB-0810 | 해당 없음 | 단독 호스트, 대화형 잡음 |
 
 ## 강화 스크립트 (Lynis 후속)
